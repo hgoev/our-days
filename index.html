@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#faf8f4">
-<meta name="description" content="Our Days Together">
+<meta name="description" content="登录后按日期翻看相册与日记。">
 <meta name="robots" content="noindex,nofollow">
 <title>Our Days Together</title>
 <style>
@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-header,main{width:min(1180px,90%);margin-inline:auto}
+.wrap{width:min(1200px,90%);margin-inline:auto}
 h1,h2,p{margin:0}
 h1{font:italic 400 clamp(33px,3.5vw,50px)/1.18 var(--serif);letter-spacing:-.045em;white-space:nowrap}
 a,button,select,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
@@ -20,33 +20,33 @@ button,nav a,.entry-action{display:inline-flex;align-items:center;justify-conten
 :focus-visible{outline:3px solid #cb6d59;outline-offset:4px}
 button:active{transform:scale(.97)}
 svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
-header{position:relative;border-bottom:1px solid var(--line);padding-block:28px;text-align:center}
+header .wrap{position:relative;border-bottom:1px solid var(--line);padding-block:28px;text-align:center}
 header h1{pointer-events:none;position:relative;z-index:1}
 nav{position:absolute;inset:0;display:flex;align-items:center;gap:clamp(16px,2.1vw,32px);font-size:15px;color:var(--muted)}
-nav a{position:relative}
-nav a[aria-current],nav a:hover,nav button:hover{color:var(--wine)}
-nav a[aria-current]{font-weight:600}
-nav a[aria-current]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--wine)}
+nav [data-view]{position:relative}
+nav [aria-pressed=true],nav a:hover,nav button:hover{color:var(--wine)}
+nav [aria-pressed=true]{font-weight:600}
+nav [aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--wine)}
 nav>:nth-child(3){margin-left:auto}
 #lock{font-size:14px}
 .tools{display:flex;justify-content:flex-end}
 select{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;margin-top:20px}
-article{padding:clamp(30px,3.2vw,48px) 0 clamp(36px,4vw,60px);border-bottom:1px solid var(--line)}
-article:last-child{border:none}
+section{padding:clamp(30px,3.2vw,48px) 0 clamp(36px,4vw,60px);border-bottom:1px solid var(--line)}
+section:last-child{border:none}
 .info{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
 .label{display:flex;min-width:0;align-items:center;gap:22px}
 time{font:normal 17px/1.3 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:.065em;color:var(--wine);white-space:nowrap}
 h2{font:500 clamp(29px,2.7vw,40px)/1.2 var(--serif);overflow-wrap:anywhere;letter-spacing:-.015em}
 .label:before{content:'';width:1px;height:24px;background:#cfc4b9;transform:rotate(18deg);flex:none;order:1}
-.label h2{order:2}
-article p{max-width:68ch;line-height:1.9;margin-bottom:22px;white-space:pre-wrap;overflow-wrap:anywhere}
+.label time{order:2}
+section p{max-width:68ch;line-height:1.9;margin-bottom:22px;white-space:pre-wrap;overflow-wrap:anywhere}
 .more{white-space:nowrap;padding:0 18px;font-size:14px;flex:none;border-radius:30px;background:#fffdf9;border:1px solid #d8cec3;color:#56473e}
 .more svg{width:16px;transition:transform .25s}
 .more[aria-expanded=true] svg{transform:rotate(180deg)}
 .more:hover,.more[aria-expanded=true]{color:var(--wine);background:#f8ede6;border-color:#d7b4a7}
 .photos,.extra,#gallery{display:grid;gap:var(--gap)}
 .photos{grid-template-columns:1.93fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:2.56}
-.photos.lead{grid-template-columns:1.64fr 1fr;aspect-ratio:2.17}
+.photos.lead{grid-template-columns:1.64fr 1fr;aspect-ratio:2.02}
 .photos .frame:first-child{grid-row:1/-1}
 .photos.count1{grid-template-columns:100%;aspect-ratio:2}
 .photos.count2{grid-template-columns:1fr 1fr;grid-template-rows:1fr;aspect-ratio:2.3}
@@ -59,7 +59,7 @@ article p{max-width:68ch;line-height:1.9;margin-bottom:22px;white-space:pre-wrap
 .extra.five{grid-template-columns:repeat(6,minmax(0,1fr))}
 .extra.five .frame{grid-column:span 2;aspect-ratio:1.63}
 .extra.five .frame:nth-last-child(-n+2){grid-column:span 3;aspect-ratio:1.18}
-#gallery{margin:34px 0 48px}
+#gallery{margin-block:0}
 #gallery .spotlight{grid-row:span 2;grid-column:span 2}
 #gallery .spotlight img{width:245%}
 @media(hover:hover){
@@ -68,7 +68,7 @@ article p{max-width:68ch;line-height:1.9;margin-bottom:22px;white-space:pre-wrap
 }
 @keyframes open-page{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
- header,article:first-child .photos,#gallery,.extra,#gate form{animation:open-page .4s ease-out}
+ header,section:first-child .photos,#gallery,.extra,#gate form{animation:open-page .4s ease-out}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body:has(dialog[open]){overflow:hidden}
@@ -85,24 +85,25 @@ dialog button svg{width:24px;height:24px}
 #full{min-height:0;min-width:0}
 #full img{width:100%;height:100%;object-fit:contain;cursor:zoom-out;touch-action:pan-y pinch-zoom}
 @media(max-width:1000px){
- header,main{width:93%}
+ .wrap{width:93%}
  nav{font-size:14px;gap:16px}
- nav a{gap:5px}
+ nav [data-view]{gap:5px}
  :root{--gap:9px}
 }
 @media(max-width:760px){
  :root{--gap:7px;--radius:8px}
- header,main{width:calc(100% - 36px)}
- header{padding:24px 0 0}
+ .wrap{width:calc(100% - 36px)}
+ header .wrap{padding:24px 0 0}
  h1{font-size:clamp(31px,8.8vw,42px)}
  nav{position:static;gap:24px;margin-top:14px}
  nav a,nav button{min-height:48px;gap:7px}
- nav a[aria-current]:after{bottom:-1px}
+ nav [aria-pressed=true]:after{bottom:-1px}
  .info{margin-bottom:15px;gap:8px}
  .label{flex-direction:column;align-items:start;gap:5px}
  .label:before{display:none}
+ .label time{order:0}
  .more{padding:0 12px;gap:4px;font-size:13px}
- article{padding:26px 0 32px}
+ section{padding:26px 0 32px}
  time{font-size:14px;letter-spacing:.09em}
  h2{font-size:clamp(24px,6.6vw,32px)}
  .photos,.photos.lead{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,2fr) minmax(0,1fr);aspect-ratio:1.13}
@@ -116,7 +117,7 @@ dialog button svg{width:24px;height:24px}
  .extra.five .frame,.extra.five .frame:nth-last-child(-n+2){grid-column:span 1;aspect-ratio:1}
  .extra.five .frame:first-child{grid-column:1/-1;aspect-ratio:1.78}
  .extra.five .frame:nth-last-child(-n+2){aspect-ratio:.67}
- #gallery{margin-top:20px}
+ #gallery{margin-top:0}
  dialog[open]{padding-inline:6px}
 }
 @media(max-width:365px){
@@ -167,14 +168,14 @@ dialog button svg{width:24px;height:24px}
 </div>
 <button type="submit">登录<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
 <output aria-live="polite"></output>
-</form></div><div id="journal" hidden><header>
+</form></div><div id="journal" hidden><header><div class="wrap">
 <h1>Our Days Together</h1>
 <nav aria-label="浏览">
-<a href="#days"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h11a2 2 0 0 1 2 2v14H7a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2v12m-4 2q0-2 3-2h14M12 8h5m-5 4h3"/></svg>时间线</a>
-<a href="#album"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>相册</a>
+<button data-view="days"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h11a2 2 0 0 1 2 2v14H7a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h2v12m-4 2q0-2 3-2h14M12 8h5m-5 4h3"/></svg>时间线</button>
+<button data-view="album"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>相册</button>
 <button id="lock" aria-label="退出登录"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>退出</button></nav>
-</header>
-<main><div class="tools"><select hidden aria-label="年份"></select></div><div id="list"></div></main>
+</div></header>
+<div class="tools wrap"><select hidden aria-label="年份"></select></div><main id="list"></main>
 <dialog aria-label="照片">
 <div class="bar"><span></span><button aria-label="关闭" id="close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div id="full"></div>
@@ -226,15 +227,14 @@ function start(data){
  year.add(new Option('全部年份',''))
  for(const y of new Set(data.map(d=>d.date.slice(0,4))))year.add(new Option(y+' 年',y))
  year.hidden=year.length<=2
+ const views=document.querySelectorAll('nav [data-view]')
+ for(const button of views)button.onclick=()=>{location.hash=button.dataset.view}
  function render(){
   const album=location.hash==='#album'
-  document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
-   if(a.hash===(album?'#album':'#days'))a.setAttribute('aria-current','page')
-   else a.removeAttribute('aria-current')
-  })
+  for(const button of views)button.setAttribute('aria-pressed',String(button.dataset.view===(album?'album':'days')))
   box.replaceChildren()
-  const gallery=album?add(box,'div'):null
-  if(album)gallery.id='gallery'
+  const gallery=album?add(add(box,'section'),'div'):null
+  if(album){gallery.id='gallery';gallery.className='wrap'}
   const rows=data.filter(d=>d.date.startsWith(year.value))
   const order=d=>[...new Set([d.spotlight,...(album?[]:d.featured||[]),...d.photos])].filter(u=>d.photos.includes(u))
   const collection=rows.flatMap(d=>order(d).map(url=>({url,date:d.date})))
@@ -246,8 +246,8 @@ function start(data){
     photo(grid,url,title,()=>{slides=album?collection:all;show(slides.findIndex(x=>x.url===url))},url===d.spotlight)
    }
    if(album){photos.forEach(u=>tile(gallery,u));continue}
-   const a=add(box,'article'),info=add(a,'div'),label=add(info,'div')
-   info.className='info';label.className='label'
+   const section=add(box,'section'),a=add(section,'div'),info=add(a,'div'),label=add(info,'div')
+   a.className='wrap';info.className='info';label.className='label'
    add(label,'time',d.date.replaceAll('-','.')).dateTime=d.date
    add(label,'h2',d.title)
    if(d.text)add(a,'p',d.text)
@@ -328,7 +328,7 @@ form.onsubmit=async e=>{
  try{
  const material=await crypto.subtle.importKey('raw',utf.encode(pass.value.trim()),'PBKDF2',false,['deriveKey'])
  key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes('MJED8dqYYKFBMfNwDfZqQQ=='),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt'])
- const entries=JSON.parse(new TextDecoder().decode(await openBox(bytes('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'),'journal')))
+ const entries=JSON.parse(new TextDecoder().decode(await openBox(bytes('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'),'journal')))
  pass.value=''
  start(entries)
  document.querySelector('#gate').hidden=true
