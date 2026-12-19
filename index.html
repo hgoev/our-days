@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{width:min(1200px,90%);margin-inline:auto}
+.wrap{width:min(1432px,92%);margin-inline:auto}
 h1,h2,p{margin:0}
 h1{font:italic 400 clamp(33px,3.5vw,50px)/1.18 var(--serif);letter-spacing:-.045em;white-space:nowrap}
 a,button,select,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
@@ -31,6 +31,47 @@ nav>:nth-child(3){margin-left:auto}
 #lock{font-size:14px}
 .tools{display:flex;justify-content:flex-end}
 select{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;margin-top:20px}
+.journal-layout{--entry-pad:clamp(30px,3.2vw,48px);display:grid;grid-template-columns:clamp(158px,13.5vw,192px) minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:start}
+#list .wrap{width:100%}
+#list{min-width:0}
+.journal-layout:has(#rail-slot[hidden]){grid-template-columns:minmax(0,1fr)}
+#rail-slot{position:sticky;top:24px;margin-top:var(--entry-pad)}
+.date-rail{max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d9c6bb transparent;padding:0 6px 8px 0}
+.date-year{display:flex;gap:16px;align-items:center;font:normal 26px/1.3 var(--serif);letter-spacing:.035em;margin:27px 0 11px}
+.date-year:first-child{margin-top:5px}
+.date-year:after{content:"";height:1px;background:var(--line);flex:1}
+.date-entries{position:relative}
+.date-jump{display:flex;position:relative;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:12px 0 12px 28px;color:var(--muted);text-align:left}
+.date-jump:before,.date-jump:after{content:"";position:absolute;left:7px}
+.date-jump:before{top:0;bottom:0;width:1px;background:#d7cec3}
+.date-jump:first-child:before{top:22px}
+.date-jump:last-child:before{bottom:calc(100% - 22px)}
+.date-jump:after{width:7px;height:7px;top:22px;border:1px solid #b8a89d;border-radius:50%;background:var(--paper);transform:translate(-4px,-50%);transition:background-color .2s,box-shadow .2s}
+.date-jump time{font-size:16px;letter-spacing:.05em;color:inherit}
+.date-jump span{display:block;max-width:100%;line-height:1.5;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.date-jump[aria-current],.date-jump:hover{color:var(--wine)}
+.date-jump[aria-current] time,.date-jump[aria-current] span{font-weight:600}
+.date-jump[aria-current]:after,.date-jump:hover:after{background:var(--wine);border-color:var(--wine);box-shadow:0 0 0 4px #eddcd5}
+.date-jump:focus-visible{outline-offset:-1px;border-radius:5px}
+.to-top{margin-top:16px;color:var(--muted);font-size:13px;justify-content:flex-start}
+.to-top:hover{color:var(--wine)}
+.to-top svg{width:16px}
+#date-toggle{display:none}
+#date-panel{margin:0;background:var(--paper);color:var(--ink);height:100dvh;width:min(310px,84vw);padding:max(20px,env(safe-area-inset-top)) 24px max(20px,env(safe-area-inset-bottom));border-radius:0 18px 18px 0}
+#date-panel[open]{display:flex;flex-direction:column;gap:14px}
+#date-panel::backdrop{background:rgb(30 24 20 / .38)}
+#date-panel .date-rail{display:block;position:static;width:100%;max-height:none;margin:0;min-height:0;overflow-y:auto}
+#date-panel button{border-radius:5px;height:auto;width:100%}
+#date-panel button:hover{background:transparent}
+#date-panel .panel-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:15px}
+#date-panel #dismiss-dates{width:44px;margin-right:-10px}
+#date-panel #dismiss-dates svg{width:21px}
+#date-panel .date-jump span{font-size:16px}
+#date-panel .to-top svg{width:16px}
+@media(prefers-reduced-motion:no-preference){
+ #date-panel[open]{animation:open-dates .22s ease-out}
+ @keyframes open-dates{from{transform:translateX(-100%)}to{transform:none}}
+}
 section{padding:clamp(30px,3.2vw,48px) 0 clamp(36px,4vw,60px);border-bottom:1px solid var(--line)}
 section:last-child{border:none}
 .info{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
@@ -46,7 +87,7 @@ section p{max-width:68ch;line-height:1.9;margin-bottom:22px;white-space:pre-wrap
 .more:hover,.more[aria-expanded=true]{color:var(--wine);background:#f8ede6;border-color:#d7b4a7}
 .photos,.extra,#gallery{display:grid;gap:var(--gap)}
 .photos{grid-template-columns:1.93fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:2.56}
-.photos.lead{grid-template-columns:1.64fr 1fr;aspect-ratio:2.02}
+.photos.lead{grid-template-columns:1.64fr 1fr;aspect-ratio:1.89}
 .photos .frame:first-child{grid-row:1/-1}
 .photos.count1{grid-template-columns:100%;aspect-ratio:2}
 .photos.count2{grid-template-columns:1fr 1fr;grid-template-rows:1fr;aspect-ratio:2.3}
@@ -89,6 +130,13 @@ dialog button svg{width:24px;height:24px}
  nav{font-size:14px;gap:16px}
  nav [data-view]{gap:5px}
  :root{--gap:9px}
+}
+@media(max-width:900px){
+ .journal-layout{display:block}
+ #rail-slot{display:none}
+ #date-toggle{display:inline-flex;position:fixed;z-index:3;bottom:calc(18px + env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));min-height:44px;padding-inline:13px 9px;background:var(--paper);border:1px solid #dbcabf;border-radius:24px;color:var(--wine);font:16px var(--serif);box-shadow:0 3px 15px #3b271c24;gap:8px}
+ #date-toggle svg:last-child{width:14px}
+ #list{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 }
 @media(max-width:760px){
  :root{--gap:7px;--radius:8px}
@@ -175,14 +223,31 @@ dialog button svg{width:24px;height:24px}
 <button data-view="album"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>相册</button>
 <button id="lock" aria-label="退出登录"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg>退出</button></nav>
 </div></header>
-<div class="tools wrap"><select hidden aria-label="年份"></select></div><main id="list"></main>
-<dialog aria-label="照片">
+<div class="tools wrap"><select hidden aria-label="年份"></select></div>
+<div class="journal-layout wrap">
+<aside id="rail-slot">
+ <div class="date-rail" id="date-rail" role="navigation" aria-label="按日期跳转">
+  <div id="date-links"></div>
+  <button class="to-top" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16M5 14l7-7 7 7M12 7v14"/></svg>回到顶部</button>
+ </div>
+</aside>
+<main id="list"></main>
+</div>
+<button id="date-toggle" type="button" hidden aria-label="打开时间导航" aria-haspopup="dialog" aria-controls="date-panel" aria-expanded="false">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/></svg>
+ <span>日期</span>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</button>
+<dialog id="date-panel" aria-label="时间导航">
+ <div class="panel-head">时间线<button id="dismiss-dates" type="button" aria-label="关闭时间导航"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</dialog>
+<dialog id="viewer" aria-label="照片">
 <div class="bar"><span></span><button aria-label="关闭" id="close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div id="full"></div>
 <div class="controls"><button aria-label="上一张" id="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span aria-live="polite"></span><button aria-label="下一张" id="next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
 </dialog>
 </div><script>
-const $=s=>document.querySelector(s),year=$('select'),box=$('#list'),modal=$('dialog')
+const $=s=>document.querySelector(s),year=$('select'),box=$('#list'),modal=$('#viewer')
 function add(parent,tag,value){const e=document.createElement(tag);if(value)e.textContent=value;parent.append(e);return e}
 let slides=[],current=0
 function photo(parent,url,title,open,featured=false){
@@ -222,7 +287,126 @@ modal.ontouchend=e=>{
  if(Math.abs(dx)>55)show(current-Math.sign(dx))
  touchX=null
 }
+function dateNavigation(){
+ const slot=$('#rail-slot'),rail=$('#date-rail'),list=$('#date-links'),back=$('.to-top')
+ const panel=$('#date-panel'),toggle=$('#date-toggle'),label=$('#date-toggle span')
+ const compact=matchMedia('(max-width:900px)')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let entries=[],active=null,selected=null,frame=0
+ function revealActive(){
+  if(!active||!rail.clientHeight)return
+  const outer=rail.getBoundingClientRect(),inner=active.btn.getBoundingClientRect()
+  if(inner.top<outer.top)rail.scrollTop+=inner.top-outer.top-8
+  else if(inner.bottom>outer.bottom)rail.scrollTop+=inner.bottom-outer.bottom+8
+ }
+ function placeRail(){
+  if(panel.open)panel.close()
+  toggle.setAttribute('aria-expanded','false')
+  const parent=compact.matches?panel:slot
+  parent.append(rail)
+  revealActive()
+ }
+ compact.addEventListener('change',placeRail)
+ placeRail()
+ toggle.onclick=()=>{
+  panel.showModal()
+  toggle.setAttribute('aria-expanded','true')
+  revealActive()
+ }
+ $('#dismiss-dates').onclick=()=>panel.close()
+ panel.onclose=()=>toggle.setAttribute('aria-expanded','false')
+ panel.onclick=e=>{if(e.target===panel&&e.clientX>=panel.getBoundingClientRect().right)panel.close()}
+ function mark(entry){
+  if(!entry||entry===active)return
+  active?.btn.removeAttribute('aria-current')
+  active=entry
+  active.btn.setAttribute('aria-current','location')
+  label.textContent=active.short
+  toggle.setAttribute('aria-label','打开时间导航，当前为 '+active.name)
+  revealActive()
+ }
+ function update(){
+  frame=0
+  if(!entries.length||!box.getClientRects().length)return
+  back.hidden=window.scrollY<90
+  const bottom=document.documentElement.scrollHeight-innerHeight
+  const atEnd=bottom>1&&window.scrollY>=bottom-2
+  if(selected){
+   const delta=Math.abs(window.scrollY-selected.y)
+   if(delta<=2){selected.arrived=true;mark(selected.entry);return}
+   if(!selected.arrived&&performance.now()<selected.until)return
+   selected=null
+  }
+  const line=innerHeight*.33
+  let entry=entries[0]
+  if(atEnd)entry=entries.at(-1)
+  else if(window.scrollY>0){
+   for(const item of entries){
+    if(item.target.getBoundingClientRect().top>line)break
+    entry=item
+   }
+  }
+  mark(entry)
+ }
+ function schedule(){
+  if(!frame)frame=requestAnimationFrame(update)
+ }
+ function go(entry){
+  if(panel.open)panel.close()
+  const first=entry===entries[0]
+  const top=first?0:window.scrollY+entry.target.getBoundingClientRect().top-16
+  const y=Math.max(0,Math.min(top,document.documentElement.scrollHeight-innerHeight))
+  mark(entry)
+  selected={entry,y,until:performance.now()+1100}
+  const focus=entry.target.querySelector('h2')||entry.target
+  focus.focus({preventScroll:true})
+  window.scrollTo({top:y,behavior:motion.matches?'instant':'smooth'})
+  schedule()
+ }
+ back.onclick=()=>go(entries[0])
+ window.addEventListener('scroll',schedule,{passive:true})
+ window.addEventListener('scrollend',schedule)
+ for(const event of ['wheel','touchstart','keydown']){
+  window.addEventListener(event,()=>{
+   if(selected&&!selected.arrived){selected=null;schedule()}
+  },{passive:true})
+ }
+ window.addEventListener('resize',schedule)
+ new ResizeObserver(schedule).observe(box)
+ return items=>{
+  if(panel.open)panel.close()
+  active=selected=null
+  list.replaceChildren()
+  slot.hidden=toggle.hidden=!items.length
+  let group,period
+  entries=items.map(({day,target},i)=>{
+   const yr=day.date.slice(0,4)
+   if(yr!==period){
+    period=yr
+    add(list,'div',yr).className='date-year'
+    group=add(list,'div')
+    group.className='date-entries'
+   }
+   const short=day.date.slice(5).replace('-','.')
+   const name=day.date.replaceAll('-','.')+' '+day.title
+   const btn=add(group,'button')
+   btn.className='date-jump'
+   btn.title=name
+   btn.setAttribute('aria-label',name)
+   target.id='entry-'+i
+   btn.setAttribute('aria-controls',target.id)
+   add(btn,'time',short).dateTime=day.date
+   add(btn,'span',day.title)
+   const entry={btn,target,short,name}
+   btn.onclick=()=>go(entry)
+   return entry
+  })
+  mark(entries[0])
+  schedule()
+ }
+}
 function start(data){
+ const updateDates=dateNavigation()
  data.sort((a,b)=>b.date.localeCompare(a.date))
  year.add(new Option('全部年份',''))
  for(const y of new Set(data.map(d=>d.date.slice(0,4))))year.add(new Option(y+' 年',y))
@@ -231,6 +415,7 @@ function start(data){
  for(const button of views)button.onclick=()=>{location.hash=button.dataset.view}
  function render(){
   const album=location.hash==='#album'
+  const destinations=[]
   for(const button of views)button.setAttribute('aria-pressed',String(button.dataset.view===(album?'album':'days')))
   box.replaceChildren()
   const gallery=album?add(add(box,'section'),'div'):null
@@ -245,11 +430,17 @@ function start(data){
     const title=d.title+' · '+d.date+' · 第 '+(photos.indexOf(url)+1)+' 张'
     photo(grid,url,title,()=>{slides=album?collection:all;show(slides.findIndex(x=>x.url===url))},url===d.spotlight)
    }
-   if(album){photos.forEach(u=>tile(gallery,u));continue}
+   if(album){
+    const offset=gallery.childElementCount
+    photos.forEach(u=>tile(gallery,u))
+    if(photos.length)destinations.push({day:d,target:gallery.children[offset]})
+    continue
+   }
    const section=add(box,'section'),a=add(section,'div'),info=add(a,'div'),label=add(info,'div')
    a.className='wrap';info.className='info';label.className='label'
    add(label,'time',d.date.replaceAll('-','.')).dateTime=d.date
-   add(label,'h2',d.title)
+   add(label,'h2',d.title).tabIndex=-1
+   destinations.push({day:d,target:section})
    if(d.text)add(a,'p',d.text)
    if(!all.length)continue
    const preview=photos.slice(0,3)
@@ -279,6 +470,7 @@ function start(data){
    }
   }
   if(album&&!collection.length)add(gallery,'p','暂无照片')
+  updateDates(destinations)
  }
  year.onchange=render;onhashchange=render;render()
 }
@@ -328,7 +520,7 @@ form.onsubmit=async e=>{
  try{
  const material=await crypto.subtle.importKey('raw',utf.encode(pass.value.trim()),'PBKDF2',false,['deriveKey'])
  key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes('MJED8dqYYKFBMfNwDfZqQQ=='),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt'])
- const entries=JSON.parse(new TextDecoder().decode(await openBox(bytes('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'),'journal')))
+ const entries=JSON.parse(new TextDecoder().decode(await openBox(bytes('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'),'journal')))
  pass.value=''
  start(entries)
  document.querySelector('#gate').hidden=true
@@ -337,7 +529,7 @@ form.onsubmit=async e=>{
  resetTimer()
  }catch{key=null;out.textContent='无法解锁，请检查密码或刷新页面。';btn.disabled=false}
 }
-function lock(){document.querySelector('#journal').hidden=true;modal.close();location.reload()}
+function lock(){document.querySelector('#date-panel').close();modal.close();document.querySelector('#journal').hidden=true;location.reload()}
 document.querySelector('#lock').onclick=lock
 window.addEventListener('pageshow',e=>{if(e.persisted)lock()})
 let timeout
