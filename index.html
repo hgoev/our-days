@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我们的小事 · Our Days</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf3;color:#483939;font:16px/1.9 "Microsoft Yahei",sans-serif}main,header,footer{width:min(1160px,91%);margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:20px}header{height:88px}b,h1,h2,h3{font-family:Georgia,"Songti SC",SimSun,serif}b{font-size:24px}i,small,time{color:#ae5142}a,button{cursor:pointer;font:inherit;color:inherit;text-decoration:none;background:none;border:none}nav{font-size:14px}nav a:hover,button:hover{color:#ae5142}.hero{background:url(sea.svg) center/cover;border-radius:20px;padding:8% 7%;min-height:390px;display:flex;flex-direction:column;justify-content:center}small,time{letter-spacing:3px;font:italic 16px Georgia;letter-spacing:2px}h1{font-size:clamp(42px,5vw,72px);line-height:1.2;letter-spacing:.05em;margin:18px 0}p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.row{margin:52px 0 24px}h2{font-size:29px;margin:0}select{font:14px inherit;border:1px solid #dfcfc1;background:transparent;border-radius:24px;padding:10px 18px;color:inherit}article{display:grid;grid-template-columns:160px 1fr;position:relative;padding-bottom:46px}article:before{content:"";position:absolute;left:126px;top:16px;bottom:-16px;border-left:1px solid #e6cabb}article:last-child:before{display:none}article:after{content:"";position:absolute;left:121px;top:12px;background:#c36050;width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 5px #f9e6d9}time{font-style:normal;letter-spacing:1px;padding-top:6px}h3{font-size:25px;line-height:1.4;margin:0 0 10px;overflow-wrap:anywhere}section{min-width:0}section p{color:#755f56}img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover;border-radius:12px;cursor:zoom-in}.photos,#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:14px;margin-top:20px}.photos img:only-child{max-height:420px}#gallery img{aspect-ratio:1.2}dialog{padding:0;background:none;border:0;outline:none}dialog::backdrop{background:#19141be6}dialog img{max-height:85vh;width:auto;max-width:90vw;aspect-ratio:auto;object-fit:contain;cursor:zoom-out}footer{text-align:center;padding:60px 0;font:italic 16px Georgia;color:#a86857}
+@media(max-width:760px){header{height:70px}b{font-size:19px}nav{gap:13px}.hero{background:linear-gradient(#fff1ddd9,transparent 65%),url(sea.svg) 80% bottom/auto 77% no-repeat,#c0c5cf;min-height:426px;justify-content:start;padding:30px 20px}.hero p{font-size:14px}h1{margin:10px 0}.row{margin:30px 0 18px}article{display:block;padding-left:24px}article:before{left:5px}article:after{left:0}h3{margin-top:6px}h2{font-size:24px}}
+</style>
+<style>
+#gate{min-height:100svh;display:grid;place-items:center;padding:24px;background:linear-gradient(90deg,#fff4e999,#fff4e911),url(sea.svg) 72% center/cover}
+#gate form{width:min(370px,100%);padding:36px;background:#fffaf3f5;border-radius:22px;box-shadow:0 16px 60px #45243521;text-align:center}
+#gate h1{font-size:34px;margin:12px 0 32px}
+#gate input,#gate button{display:block;width:100%;padding:12px 16px;font:inherit;border-radius:12px;border:1px solid #dcc9be}
+#gate button{background:#a2493d;color:white;margin-top:16px;border:none}
+#gate output{font-size:14px;color:#994036}#gate label{display:block;text-align:left;font-size:14px;margin-bottom:6px}
+#gate[hidden],#journal[hidden]{display:none}
+</style>
+<div id="gate"><form><small>Our Days Together</small><h1>我们的小事</h1>
+<label for="pass">访问密码</label><input required type="password" id="pass" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="输入你们的密码">
+<button>登录</button><output aria-live="polite"></output></form></div><div id="journal" hidden><header><b><i>♥</i> 我们的小事</b><nav><a href="#days">时间线</a><a href="#album">相册</a><button id="lock">退出</button></nav></header>
+<main><div class="hero"><small>Our Days Together</small><h1>我们的小事</h1><p>把和你一起的日子，一页一页写下来。</p></div>
+<div class="row"><h2 id="heading"></h2><select aria-label="年份"></select></div><div id="list"></div></main>
+<footer>Made with ♥ for us</footer><dialog aria-label="点击图片关闭"></dialog>
+</div><script>
+const $=s=>document.querySelector(s), year=$('select'), box=$('#list'), modal=$('dialog')
+function add(parent,tag,value){const e=document.createElement(tag);if(value)e.textContent=value;parent.append(e);return e}
+function photo(parent,url,title){const img=add(parent,'img');showPhoto(img,url);img.alt=title;img.loading='lazy';img.tabIndex=0;img.onclick=()=>{modal.replaceChildren(img.cloneNode());modal.showModal()};img.onkeydown=e=>{if(e.key==='Enter')img.click()}}
+modal.onclick=()=>modal.close()
+function start(data){
+const demo=!data.length
+if(demo)data=[{date:'2026-05-20',title:'一起看海的傍晚',text:'你说再等五分钟，太阳就要落下去了。后来我们又坐了好久，直到海面上亮起第一盏渔火。',photos:['sea.svg']},{date:'2026-03-14',title:'回家的路绕远了一点',text:'从咖啡店走到车站，明明只有两条街。我们谁也没提醒对方，刚才那个路口就该转弯了。',photos:[]}]
+data.sort((a,b)=>b.date.localeCompare(a.date))
+year.add(new Option('全部年份',''));for(const y of new Set(data.map(d=>d.date.slice(0,4))))year.add(new Option(y+' 年',y))
+function render(){
+const album=location.hash==='#album'
+$('#heading').textContent=(demo?'示例 · ':'')+(album?'我们的相册':'恋爱时间线')
+box.replaceChildren();const gallery=album?add(box,'div'):null;if(album)gallery.id='gallery'
+for(const d of data.filter(d=>d.date.startsWith(year.value))){
+if(album){d.photos.forEach(u=>photo(gallery,u,d.date+' '+d.title));continue}
+const a=add(box,'article');add(a,'time',d.date.replaceAll('-','.'));const s=add(a,'section');add(s,'h3',d.title);add(s,'p',d.text)
+if(d.photos.length){const g=add(s,'div');g.className='photos';d.photos.forEach(u=>photo(g,u,d.title))}
+}
+if(album&&!gallery.children.length)add(gallery,'p','这一年还没有照片。')
+}
+year.onchange=render;onhashchange=()=>{render();$('#heading').scrollIntoView()};render()}
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+const utf=new TextEncoder()
+let key
+async function openBox(data,name){
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:utf.encode(name)},key,data.slice(12))
+}
+const urls=new Map()
+async function showPhoto(img,name){
+ if(name==='sea.svg'){img.src=name;return}
+ if(!/^[a-f0-9-]+\.jpg$/.test(name))return
+ if(!urls.has(name))urls.set(name,(async()=>{
+ const r=await fetch(name+'.bin')
+ if(!r.ok)throw Error()
+ const raw=await openBox(new Uint8Array(await r.arrayBuffer()),name)
+ return URL.createObjectURL(new Blob([raw],{type:'image/jpeg'}))
+ })())
+ try{img.src=await urls.get(name)}catch{urls.delete(name);img.alt='照片加载失败，请刷新重试'}
+}
+const form=document.querySelector('#gate form'),pass=document.querySelector('#pass')
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const btn=form.querySelector('button'),out=form.querySelector('output')
+ btn.disabled=true;out.textContent='正在解锁…'
+ try{
+ const material=await crypto.subtle.importKey('raw',utf.encode(pass.value.trim()),'PBKDF2',false,['deriveKey'])
+ key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes('MJED8dqYYKFBMfNwDfZqQQ=='),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt'])
+ const entries=JSON.parse(new TextDecoder().decode(await openBox(bytes('uCvQB10UkXG+CzlN6SlnFEWbxwzYINzQS/RHBXRM'),'journal')))
+ pass.value=''
+ start(entries)
+ document.querySelector('#gate').hidden=true
+ document.querySelector('#journal').hidden=false
+ }catch{key=null;out.textContent='无法解锁，请检查密码或刷新页面。';btn.disabled=false}
+}
+function lock(){document.querySelector('#journal').hidden=true;modal.close();location.reload()}
+document.querySelector('#lock').onclick=lock
+window.addEventListener('pageshow',e=>{if(e.persisted)lock()})
+let timeout
+function resetTimer(){clearTimeout(timeout);timeout=setTimeout(()=>{if(key)lock()},15*60000)}
+for(const event of ['keydown','pointerdown','scroll'])window.addEventListener(event,resetTimer,{passive:true})
+resetTimer()
+</script></html>
