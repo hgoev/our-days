@@ -1,46 +1,125 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我们的小事 · Our Days</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Our Days Together</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fffaf3;color:#483939;font:16px/1.9 "Microsoft Yahei",sans-serif}main,header,footer{width:min(1160px,91%);margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:20px}header{height:88px}b,h1,h2,h3{font-family:Georgia,"Songti SC",SimSun,serif}b{font-size:24px}i,small,time{color:#ae5142}a,button{cursor:pointer;font:inherit;color:inherit;text-decoration:none;background:none;border:none}nav{font-size:14px}nav a:hover,button:hover{color:#ae5142}.hero{background:url(sea.svg) center/cover;border-radius:20px;padding:8% 7%;min-height:390px;display:flex;flex-direction:column;justify-content:center}small,time{letter-spacing:3px;font:italic 16px Georgia;letter-spacing:2px}h1{font-size:clamp(42px,5vw,72px);line-height:1.2;letter-spacing:.05em;margin:18px 0}p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.row{margin:52px 0 24px}h2{font-size:29px;margin:0}select{font:14px inherit;border:1px solid #dfcfc1;background:transparent;border-radius:24px;padding:10px 18px;color:inherit}article{display:grid;grid-template-columns:160px 1fr;position:relative;padding-bottom:46px}article:before{content:"";position:absolute;left:126px;top:16px;bottom:-16px;border-left:1px solid #e6cabb}article:last-child:before{display:none}article:after{content:"";position:absolute;left:121px;top:12px;background:#c36050;width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 5px #f9e6d9}time{font-style:normal;letter-spacing:1px;padding-top:6px}h3{font-size:25px;line-height:1.4;margin:0 0 10px;overflow-wrap:anywhere}section{min-width:0}section p{color:#755f56}img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover;border-radius:12px;cursor:zoom-in}.photos,#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:14px;margin-top:20px}.photos img:only-child{max-height:420px}#gallery img{aspect-ratio:1.2}dialog{padding:0;background:none;border:0;outline:none}dialog::backdrop{background:#19141be6}dialog img{max-height:85vh;width:auto;max-width:90vw;aspect-ratio:auto;object-fit:contain;cursor:zoom-out}footer{text-align:center;padding:60px 0;font:italic 16px Georgia;color:#a86857}
-@media(max-width:760px){header{height:70px}b{font-size:19px}nav{gap:13px}.hero{background:linear-gradient(#fff1ddd9,transparent 65%),url(sea.svg) 80% bottom/auto 77% no-repeat,#c0c5cf;min-height:426px;justify-content:start;padding:30px 20px}.hero p{font-size:14px}h1{margin:10px 0}.row{margin:30px 0 18px}article{display:block;padding-left:24px}article:before{left:5px}article:after{left:0}h3{margin-top:6px}h2{font-size:24px}}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf7;color:#342f2a;font:16px/1.6 "Microsoft YaHei",sans-serif}
+header,main{width:min(1120px,91%);margin:auto}
+header,nav,.info,.tools,.controls{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header{padding:42px 0 32px;border-bottom:1px solid #dcd8d1}
+h1{font:italic 400 clamp(34px,4.6vw,62px)/1.14 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:0}
+button,a,select{color:inherit;cursor:pointer;font:inherit;text-decoration:none;background:none;border:0;padding:0}
+nav,select,.more{font-size:14px;color:#756e65}
+nav a[aria-current],nav a:hover,button:hover{color:#974931}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:8px}
+#lock{border-left:1px solid #cdc6bc;padding-left:20px}
+.tools{justify-content:flex-end;margin-top:16px}
+.tools:has(select[hidden]){display:none}
+article{padding:42px 0 54px;border-bottom:1px solid #dedbd5}
+article:last-child{border:0}
+.info{align-items:end;margin-bottom:20px}
+time{font:15px Georgia,serif;letter-spacing:.13em;color:#985638}
+h2{margin:6px 0 0;font:500 clamp(26px,3vw,38px)/1.25 Georgia,"Songti SC",SimSun,serif;overflow-wrap:anywhere}
+p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 20px}
+.more{white-space:nowrap;padding:6px 0}
+.photos,.extra,#gallery{display:grid;gap:10px}
+.photos{grid-template-columns:2fr 1fr;aspect-ratio:2.64;grid-template-rows:repeat(2,minmax(0,1fr))}
+.photos img:first-child{grid-row:1/-1}
+.photos:has(img:only-child){display:block;aspect-ratio:2}
+.photos:has(img:nth-child(2):last-child){grid-template-columns:1fr 1fr;grid-template-rows:1fr;aspect-ratio:2.2}
+img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;cursor:zoom-in;border-radius:6px;background:#eeeae4}
+.extra,#gallery{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+#gallery{margin:36px 0}
+.extra img,#gallery img{aspect-ratio:1;height:auto}
+dialog{padding:0;background:none;color:white;border:0;width:min(96vw,1500px);max-width:none;max-height:none}
+dialog::backdrop{background:#131211f5}
+dialog img{height:80vh;height:80dvh;object-fit:contain;background:none;cursor:zoom-out}
+.controls{justify-content:center;margin-top:10px;font:16px Georgia}
+.controls button{font:26px Georgia;padding:4px 12px}
+.controls button:hover{color:#eac6af}
+[hidden]{display:none!important}
+@media(max-width:760px){
+header{flex-direction:column;gap:19px;padding:27px 0 20px}
+article{padding:27px 0 34px}.info{margin-bottom:14px;gap:8px}
+.photos,.extra,#gallery{gap:6px}
+.photos{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;aspect-ratio:1.16}
+.photos img:first-child{grid-row:1;grid-column:1/-1}
+.photos:has(img:nth-child(2):last-child){aspect-ratio:1.35}.photos:has(img:nth-child(2):last-child) img:first-child{grid-column:1}
+.extra,#gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px}
+#gallery{margin-top:22px}time,.more{font-size:13px}
+.controls{gap:6px;font-size:14px}
+}
 </style>
 <style>
 #gate{min-height:100svh;display:grid;place-items:center;padding:24px;background:linear-gradient(90deg,#fff4e999,#fff4e911),url(sea.svg) 72% center/cover}
 #gate form{width:min(370px,100%);padding:36px;background:#fffaf3f5;border-radius:22px;box-shadow:0 16px 60px #45243521;text-align:center}
-#gate h1{font-size:34px;margin:12px 0 32px}
+#gate h1{font-size:clamp(23px,6vw,34px);margin:10px 0 32px}
 #gate input,#gate button{display:block;width:100%;padding:12px 16px;font:inherit;border-radius:12px;border:1px solid #dcc9be}
 #gate button{background:#a2493d;color:white;margin-top:16px;border:none}
 #gate output{font-size:14px;color:#994036}#gate label{display:block;text-align:left;font-size:14px;margin-bottom:6px}
 #gate[hidden],#journal[hidden]{display:none}
 </style>
-<div id="gate"><form><small>Our Days Together</small><h1>我们的小事</h1>
+<div id="gate"><form><h1>Our Days Together</h1>
 <label for="pass">访问密码</label><input required type="password" id="pass" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="输入你们的密码">
-<button>登录</button><output aria-live="polite"></output></form></div><div id="journal" hidden><header><b><i>♥</i> 我们的小事</b><nav><a href="#days">时间线</a><a href="#album">相册</a><button id="lock">退出</button></nav></header>
-<main><div class="hero"><small>Our Days Together</small><h1>我们的小事</h1><p>把和你一起的日子，一页一页写下来。</p></div>
-<div class="row"><h2 id="heading"></h2><select aria-label="年份"></select></div><div id="list"></div></main>
-<footer>Made with ♥ for us</footer><dialog aria-label="点击图片关闭"></dialog>
+<button>登录</button><output aria-live="polite"></output></form></div><div id="journal" hidden><header><h1>Our Days Together</h1><nav><a href="#days">时间线</a><a href="#album">相册</a><button id="lock">退出</button></nav></header>
+<main><div class="tools"><select hidden aria-label="年份"></select></div><div id="list"></div></main>
+<dialog aria-label="照片"><div id="full"></div><div class="controls"><button aria-label="上一张">‹</button><span></span><button aria-label="下一张">›</button><button aria-label="关闭">×</button></div></dialog>
 </div><script>
-const $=s=>document.querySelector(s), year=$('select'), box=$('#list'), modal=$('dialog')
+const $=s=>document.querySelector(s),year=$('select'),box=$('#list'),modal=$('dialog')
 function add(parent,tag,value){const e=document.createElement(tag);if(value)e.textContent=value;parent.append(e);return e}
-function photo(parent,url,title){const img=add(parent,'img');showPhoto(img,url);img.alt=title;img.title=title;img.loading='lazy';img.tabIndex=0;img.onclick=()=>{if(!img.src)return;const full=img.cloneNode();full.loading='eager';modal.replaceChildren(full);const caption=add(modal,'div',title);caption.style='color:white;text-align:center';modal.showModal()};img.onkeydown=e=>{if(e.key==='Enter')img.click()}}
-modal.onclick=()=>modal.close()
+let slides=[],current=0
+function photo(parent,url,title,open){
+ const img=add(parent,'img');showPhoto(img,url);img.alt=title;img.title=title
+ img.loading=open?'lazy':'eager'
+ if(open){img.tabIndex=0;img.onclick=open;img.onkeydown=e=>{if(e.key==='Enter')open()}}
+ else img.onclick=()=>modal.close()
+}
+function show(i){
+ current=(i+slides.length)%slides.length
+ const {url,date}=slides[current]
+ $('#full').replaceChildren()
+ if(!modal.open)modal.showModal()
+ photo($('#full'),url,date)
+ $('.controls span').textContent=date+'　'+(current+1)+' / '+slides.length
+}
+const controls=modal.querySelectorAll('button')
+controls[0].onclick=()=>show(current-1);controls[1].onclick=()=>show(current+1);controls[2].onclick=()=>modal.close()
+modal.onkeydown=e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)}
+let touchX
+modal.ontouchstart=e=>touchX=e.touches[0].clientX
+modal.ontouchend=e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>55)show(current-Math.sign(dx))}
 function start(data){
-const demo=!data.length
-if(demo)data=[{date:'2026-05-20',title:'一起看海的傍晚',text:'你说再等五分钟，太阳就要落下去了。后来我们又坐了好久，直到海面上亮起第一盏渔火。',photos:['sea.svg']},{date:'2026-03-14',title:'回家的路绕远了一点',text:'从咖啡店走到车站，明明只有两条街。我们谁也没提醒对方，刚才那个路口就该转弯了。',photos:[]}]
-data.sort((a,b)=>b.date.localeCompare(a.date))
-year.add(new Option('全部年份',''));for(const y of new Set(data.map(d=>d.date.slice(0,4))))year.add(new Option(y+' 年',y))
-function render(){
-const album=location.hash==='#album'
-$('#heading').textContent=(demo?'示例 · ':'')+(album?'我们的相册':'恋爱时间线')
-box.replaceChildren();const gallery=album?add(box,'div'):null;if(album)gallery.id='gallery'
-for(const d of data.filter(d=>d.date.startsWith(year.value))){
-const caption=()=>d.date
-if(album){d.photos.forEach((u,i)=>photo(gallery,u,caption(i)));continue}
-const a=add(box,'article');add(a,'time',d.date.replaceAll('-','.'));const s=add(a,'section');add(s,'h3',d.title);add(s,'p',d.text)
-if(d.photos.length){const g=add(s,'div');g.className='photos';d.photos.forEach((u,i)=>photo(g,u,caption(i)))}
+ data.sort((a,b)=>b.date.localeCompare(a.date))
+ year.add(new Option('全部年份',''));for(const y of new Set(data.map(d=>d.date.slice(0,4))))year.add(new Option(y+' 年',y))
+ year.hidden=year.length<=2
+ function render(){
+  const album=location.hash==='#album'
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash===(album?'#album':'#days')))
+  box.replaceChildren()
+  const gallery=album?add(box,'div'):null;if(album)gallery.id='gallery'
+  const rows=data.filter(d=>d.date.startsWith(year.value))
+  const collection=rows.flatMap(d=>d.photos.map(url=>({url,date:d.date})))
+  for(const d of rows){
+   const all=d.photos.map(url=>({url,date:d.date}))
+   function tile(grid,url){photo(grid,url,d.date,()=>{slides=album?collection:all;show(slides.findIndex(x=>x.url===url))})}
+   if(album){d.photos.forEach(u=>tile(gallery,u));continue}
+   const a=add(box,'article'),info=add(a,'div'),label=add(info,'div');info.className='info'
+   add(label,'time',d.date.replaceAll('-','.'));add(label,'h2',d.title)
+   if(d.text)add(a,'p',d.text)
+   if(!all.length)continue
+   const preview=d.featured||d.photos.slice(0,3)
+   const g=add(a,'div');g.className='photos';preview.forEach(u=>tile(g,u))
+   if(all.length>preview.length){
+    const more=add(info,'button','全部 '+all.length+' 张 ＋'),extra=add(a,'div')
+    more.className='more';extra.className='extra';extra.hidden=true;more.setAttribute('aria-expanded','false')
+    more.onclick=()=>{
+     if(!extra.children.length)d.photos.filter(u=>!preview.includes(u)).forEach(u=>tile(extra,u))
+     extra.hidden=!extra.hidden;more.setAttribute('aria-expanded',String(!extra.hidden))
+     more.textContent=extra.hidden?'全部 '+all.length+' 张 ＋':'收起 －'
+    }
+   }
+  }
+ }
+ year.onchange=render;onhashchange=render;render()
 }
-if(album&&!gallery.children.length)add(gallery,'p','这一年还没有照片。')
-}
-year.onchange=render;onhashchange=()=>{render();$('#heading').scrollIntoView()};render()}
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
 const utf=new TextEncoder()
 let key
@@ -79,7 +158,7 @@ form.onsubmit=async e=>{
  try{
  const material=await crypto.subtle.importKey('raw',utf.encode(pass.value.trim()),'PBKDF2',false,['deriveKey'])
  key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes('MJED8dqYYKFBMfNwDfZqQQ=='),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt'])
- const entries=JSON.parse(new TextDecoder().decode(await openBox(bytes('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'),'journal')))
+ const entries=JSON.parse(new TextDecoder().decode(await openBox(bytes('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'),'journal')))
  pass.value=''
  start(entries)
  document.querySelector('#gate').hidden=true
